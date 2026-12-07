@@ -150,25 +150,7 @@ table {
             
         }
 
-        nav {
-            
-        }
 
-        nav ul {
-          
-        }
-
-        
-
-        section {
-
-
-        }
-
-        img {
-
-
-        }
 
         footer {
             background-color: var(--color-secondary);
@@ -272,23 +254,92 @@ table {
             text-align: center;
             margin-bottom: 40px;
         } */
+         .skills {
+            background-color: var(--color-secondary);
+            color: var(--color-card);
 
-        .skills {
-                padding: 150px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                background-color: var(--color-secondary);
-                color: var(--color-card);
-    
-
-
+            padding-block: clamp(4rem, 8vw, 8rem);
+            padding-inline: clamp(2rem, 5vw, 4rem);
         }
 
-        .skills li {
-                font-size: 18px;
-                margin-bottom: 40px;
-                list-style-type: disc;
+        .skills h2 {
+            max-inline-size: var(--content-max);
+            margin-inline: auto;
+            margin-block-end: var(--space-xl);
+
+            text-align: left;
+            font-size: clamp(2rem, 5vw, 4rem);
+        }
+
+        .skills-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            gap: var(--space-lg2);
+
+            max-inline-size: var(--content-max);
+            margin-inline: auto;
+        }
+
+        .skill-item {
+            padding-block-end: var(--space-lg2);
+
+            border-block-end: 1px solid #1a1a1a;
+        }
+
+        .skill-item h3 {
+            font-size: clamp(1.25rem, 2vw, 1.75rem);
+
+            margin-block-end: var(--space-sm);
+        }
+
+        .skill-item p {
+            line-height: 1.5;
+            max-inline-size: 40ch;
+        }
+
+        .skill-icon {
+            inline-size: 3rem;
+            block-size: 3rem;
+
+            border: 4px solid #ff4b4b;
+            border-radius: 50%;
+
+            margin-block-end: var(--space-md);
+        }
+
+        .cta {
+            inline-size: min(100% - 4rem, var(--content-max));
+            margin-inline: auto;
+
+            border-block-start: 1px solid var(--color-font);
+
+            padding-block: clamp(5rem, 10vw, 9rem);
+        }
+
+        .cta-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+
+            margin-block-end: var(--space-md);
+        }
+
+        .cta p {
+            max-inline-size: 50ch;
+
+            font-size: 1.125rem;
+            line-height: 1.5;
+
+            margin-block-end: var(--space-lg);
         }
 
         .project {
@@ -321,6 +372,49 @@ table {
         .about-image {
             inline-size: min(20rem, 100%);
             margin-block-end: var(--space-xl);
+             aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+
+        .about-quote {
+            inline-size: 100%;
+            max-inline-size: 38rem;
+            margin-block-end: var(--space-lg);
+        }
+
+        .about-quote p {
+            font-size: 1.25rem;
+            line-height: 1.5;
+
+            margin-block-end: var(--space-sm);
+        }
+
+        .about-quote cite {
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+
+
+        /* About text */
+
+        .about-text {
+            inline-size: 100%;
+            max-inline-size: 38rem;
+
+            margin-block-end: var(--space-lg);
+        }
+
+        .about-text p {
+            line-height: 1.6;
+            margin-block-end: var(--space-sm);
+        }
+
+
+        /* Resume */
+
+        .resume-button {
+            text-align: center;
+            margin-block-start: var(--space-sm);
         }
 
 
@@ -378,6 +472,10 @@ table {
             font-size: var(--font-size-large);
         }
 
+        .site-name {
+            color: white;
+        }
+
         .nav-list li a:hover {
             background-color: white;
             padding: 10px;
@@ -399,6 +497,7 @@ table {
             border: 2px solid transparent;
             color: var(--color-card);
             padding: 15px;
+            text-align: center;
             border-radius: 20px;
             font-size: 15px;
             width: 150px;
@@ -479,10 +578,9 @@ table {
         }
 
         .featured-card img {
-            inline-size: 100%;
-            aspect-ratio: 1;
-
-            height: auto;
+             inline-size: 100%;
+            aspect-ratio: 1 / 1;
+            block-size: auto;
             object-fit: cover;
         }
 
@@ -507,6 +605,19 @@ table {
             grid-column: 2;
             grid-row: 3;
         }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 32rem);
+
+            gap: var(--space-lg);
+
+            justify-content: center;
+            justify-items: center;
+            inline-size: 100%;
+        }
+
+        
 
         @container (min-width: 32rem) {
 
@@ -566,6 +677,11 @@ table {
 
             opacity: 0;
      }
+
+      .project-card-text h2 {
+        font-size: 18px;
+      }
+
 
 
         .project-card-text p {
@@ -819,6 +935,28 @@ table {
 
 }
 
+@media (max-width: 50rem) {
+
+    .skills {
+        padding-block: var(--space-xl);
+        padding-inline: var(--space-lg);
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg2);
+    }
+
+    .skill-item {
+        inline-size: 100%;
+    }
+
+    .skill-item p {
+        max-inline-size: 40ch;
+    }
+
+}
+
     @media (max-width: 45rem) {
          .social-card h3 {
         font-size: 1rem;
@@ -836,6 +974,32 @@ table {
     .email-contact a {
         font-size: 0.875rem;
     }
+
+    
+}
+
+    @media (max-width: 70rem) {
+
+        .featured-grid {
+           grid-template-columns: 32rem;
+            justify-content: center;
+            justify-items: center;
+        }
+
+    }
+
+    @media (max-width: 35rem) {
+
+    .featured-grid {
+        grid-template-columns: minmax(0, 1fr);
+         justify-items: center;
+    }
+
+    .featured-card {
+        inline-size: 100%;
+        max-inline-size: 32rem;
+    }
+
 }
 
    /* @media (min-width: 40rem) {
