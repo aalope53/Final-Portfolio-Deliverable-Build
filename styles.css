@@ -339,11 +339,19 @@ table {
 
 
         /* Project main page and individial project pages */
-        .project, .project-info    {
-                 max-width: 900px;
+        .project  {
+                max-width: 900px;
                 margin: 0 auto;
                 padding: var(--space-xl);
             }
+
+            .project-info {
+                inline-size: min(100% - 2rem, 60rem);
+                margin-inline: auto;
+                padding-block: var(--space-xl);
+            }
+
+
 
         .project-grid {
             display: grid;
@@ -363,7 +371,12 @@ table {
 
         .embed-wrapper {
             inline-size: 100%;
+            max-inline-size: 60rem;
+            margin-inline: auto;
+
             aspect-ratio: 16 / 9;
+
+            overflow: hidden;
         }
 
         .embed-wrapper iframe {
@@ -375,6 +388,9 @@ table {
             border: 0;
         }
 
+        .figma-embed iframe {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
         
 
         /* About page */
@@ -1020,6 +1036,22 @@ table {
     .featured-card {
         inline-size: 100%;
         max-inline-size: 32rem;
+    }
+
+}
+
+@media (max-width: 40rem) {
+
+    .case-study-section {
+        margin-block-start: var(--space-xl);
+    }
+
+    .slides-embed {
+        aspect-ratio: 16 / 9;
+    }
+
+    .figma-embed {
+        aspect-ratio: 4 / 5;
     }
 
 }
