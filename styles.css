@@ -180,6 +180,8 @@ table {
             padding-inline: var(--space-sm);
         }
 
+
+        /* Home page */
         .hero {
             inline-size: min(100% - 2rem, 70rem);
             margin-inline: auto;
@@ -205,8 +207,6 @@ table {
             max-inline-size: 60rem;
         }  
         
-
-        /* Example of CSS Layout Stability */
         .hero-image, .about-image {
             inline-size: min(20rem, 100%);
             block-size: auto;
@@ -249,11 +249,6 @@ table {
             container-type: inline-size;
         }
 
-        /* .featured h2 {
-            font-size: 24px;
-            text-align: center;
-            margin-bottom: 40px;
-        } */
          .skills {
             background-color: var(--color-secondary);
             color: var(--color-card);
@@ -342,7 +337,9 @@ table {
             margin-block-end: var(--space-lg);
         }
 
-        .project {
+
+        /* Project main page and individial project pages */
+        .project, .project-info    {
                  max-width: 900px;
                 margin: 0 auto;
                 padding: var(--space-xl);
@@ -355,7 +352,32 @@ table {
             justify-content: center;
         }
 
+        .case-study-section {
+            margin-block-start: clamp(4rem, 8vw, 7rem);
+        }
 
+        .case-study-section h2 {
+            text-align: left;
+            margin-block-end: var(--space-md);
+        }
+
+        .embed-wrapper {
+            inline-size: 100%;
+            aspect-ratio: 16 / 9;
+        }
+
+        .embed-wrapper iframe {
+            display: block;
+
+            inline-size: 100%;
+            block-size: 100%;
+
+            border: 0;
+        }
+
+        
+
+        /* About page */
         .about {
             display: flex;
             flex-direction: column;
