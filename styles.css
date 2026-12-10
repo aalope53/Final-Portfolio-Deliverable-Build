@@ -590,7 +590,8 @@ table {
             
         }
 
-        .project-card:hover .project-card-text {
+        .project-card:hover .project-card-text, 
+        .project-card:focus-within .project-card-text {
          opacity: 1;
         }
 
